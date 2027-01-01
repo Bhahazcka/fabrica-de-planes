@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Fábrica & Auditoría MLM | TechRep SRL</title>
+  <title>Fábrica & Auditoría MLM Corporativa | TechRep SRL</title>
   <link rel="stylesheet" href="styles.css">
   <script src="https://cloudflare.com"></script>
   <script src="https://jsdelivr.net"></script>
@@ -14,9 +14,9 @@
   <header class="app-header">
     <div class="container header-content">
       <div class="brand">
-        <span class="badge-tech">INGENIERÍA FINANCIERA MLM</span>
-        <h1>Fábrica de Planes de Compensación</h1>
-        <p>Auditoría WFDSA, Cálculo de Sostenibilidad, Caps y Compresiones</p>
+        <span class="badge-tech">ARQUITECTURA MLM ESTÁNDAR EXIGO & WFDSA</span>
+        <h1>Fábrica & Auditoría de Planes de Compensación</h1>
+        <p>Ingeniería Multi-Producto, Escalera de Rangos VME, Caps de Seguridad y Stress Test</p>
       </div>
     </div>
   </header>
@@ -26,172 +26,203 @@
       <button type="button" class="mode-btn active" id="btnModeAudit" onclick="switchMode('audit')">
         <span class="mode-icon">🔍</span>
         <div>
-          <strong>Auditar Plan Existente</strong>
-          <small>Sube PDF/Imagen o ingresa tus números para validar WFDSA y rentabilidad</small>
+          <strong>Auditar & Calificar Plan Existente</strong>
+          <small>Diagnóstico financiero, legal WFDSA y prueba de estrés multi-producto</small>
         </div>
       </button>
       <button type="button" class="mode-btn" id="btnModeCreate" onclick="switchMode('create')">
         <span class="mode-icon">⚙️</span>
         <div>
-          <strong>Crear Plan desde Cero</strong>
-          <small>Diseña una estructura legal, justa y blindada con Caps y Compresiones</small>
+          <strong>Crear Plan Corporativo desde Cero</strong>
+          <small>Genera catálogo, 7 rangos con regla VME, candados y proyecciones</small>
         </div>
       </button>
     </section>
 
     <section id="sectionAudit" class="card-panel">
       <div class="panel-header">
-        <h2>Auditoría Técnica & Legal (Estándar WFDSA)</h2>
-        <p>Sube el documento o imagen de tu plan actual y completa los indicadores financieros clave.</p>
+        <h2>Auditoría Integral de Plan Existente</h2>
+        <p>Sube tu documento o configura el mix de productos, bonos y candados de tu empresa.</p>
       </div>
 
       <div class="upload-box" id="dropZone">
-        <input type="file" id="fileInput" accept=".pdf,image/*" hidden>
+        <input type="file" id="fileInput" accept=".pdf,image/*,.txt,.csv" hidden>
         <div class="upload-content" onclick="document.getElementById('fileInput').click()">
           <div class="upload-icon">📄🖼️</div>
-          <h3>Subir Plan de Compensación (PDF o Imagen)</h3>
-          <p>Toca aquí para seleccionar un archivo. Extraeremos automáticamente las reglas y porcentajes.</p>
+          <h3>Subir Plan Actual (PDF, Imagen o Texto)</h3>
+          <p>Extraeremos los porcentajes y reglas clave automáticamente.</p>
           <span class="file-status" id="fileStatus">Ningún archivo cargado</span>
         </div>
-        <textarea id="extractedText" class="extracted-preview" placeholder="Aquí aparecerá el texto leído de tu PDF/Imagen o puedes pegar directamente las reglas de tu plan..."></textarea>
+        <textarea id="extractedText" class="extracted-preview" placeholder="Texto extraído o pegado del plan actual..."></textarea>
       </div>
       <form id="auditForm" onsubmit="runAudit(event)">
-        <h3 class="section-divider">1. Estructura de Precios y Volumen (Unit Economics)</h3>
+        <h3 class="section-divider">1. Datos Generales & Carga Fiscal LATAM</h3>
         <div class="form-grid">
           <div class="form-group">
-            <label for="auditCompany">Nombre de la Empresa / Proyecto</label>
-            <input type="text" id="auditCompany" placeholder="Ej. VitaGlobal Network" required>
+            <label for="auditCompany">Nombre de la Empresa</label>
+            <input type="text" id="auditCompany" placeholder="Ej. VitaGlobal Latam" required>
           </div>
           <div class="form-group">
-            <label for="auditPublicPrice">Precio Público Sugerido (USD)</label>
-            <input type="number" id="auditPublicPrice" step="0.01" min="1" placeholder="Ej. 100" required>
+            <label for="auditTaxPct">Carga Fiscal + Pasarela de Pago (% sobre venta)</label>
+            <input type="number" id="auditTaxPct" step="0.1" min="0" max="45" value="16" required>
           </div>
           <div class="form-group">
-            <label for="auditDistPrice">Precio Distribuidor (USD)</label>
-            <input type="number" id="auditDistPrice" step="0.01" min="1" placeholder="Ej. 75" required>
-          </div>
-          <div class="form-group">
-            <label for="auditCogs">Costo Real de Producción + Logística (USD)</label>
-            <input type="number" id="auditCogs" step="0.01" min="0.1" placeholder="Ej. 20" required>
-          </div>
-          <div class="form-group">
-            <label for="auditBV">Puntos Comisionables (BV / CV por unidad)</label>
-            <input type="number" id="auditBV" step="0.01" min="1" placeholder="Ej. 60" required>
-          </div>
-          <div class="form-group">
-            <label for="auditRetailRatio">% Estimado de Venta a Cliente Final (No Afiliado)</label>
-            <input type="number" id="auditRetailRatio" min="0" max="100" placeholder="Ej. 70 (Mínimo WFDSA: 70%)" required>
+            <label for="auditRetailRatio">% Volumen a Cliente Final No Afiliado (WFDSA ≥ 70%)</label>
+            <input type="number" id="auditRetailRatio" min="0" max="100" value="70" required>
           </div>
         </div>
 
-        <h3 class="section-divider">2. Reparto de Comisiones y Mecanismos de Control</h3>
+        <h3 class="section-divider">2. Catálogo Multi-Producto & Paquetes de Inicio (Mix = 100%)</h3>
+        <div class="table-responsive">
+          <table class="input-table" id="auditProductTable">
+            <thead>
+              <tr>
+                <th>Línea / Kit</th>
+                <th>Tipo</th>
+                <th>P. Público ($)</th>
+                <th>P. Dist ($)</th>
+                <th>Costo Real ($)</th>
+                <th>Puntos BV</th>
+                <th>% Mix Venta</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="auditProductBody"></tbody>
+          </table>
+        </div>
+        <button type="button" class="btn-secondary" onclick="addProductRow('auditProductBody')">+ Agregar Producto o Kit de Inicio</button>
+
+        <h3 class="section-divider">3. Estructura de Bonos, Rangos y Candados</h3>
         <div class="form-grid">
           <div class="form-group">
             <label for="auditFastStart">% Bono Inicio Rápido (Primer Pedido)</label>
-            <input type="number" id="auditFastStart" step="0.1" min="0" max="100" placeholder="Ej. 25" required>
+            <input type="number" id="auditFastStart" step="0.1" min="0" max="100" value="20" required>
           </div>
           <div class="form-group">
-            <label for="auditUnilevelTotal">% Total Repartido en Residual / Niveles (sobre BV)</label>
-            <input type="number" id="auditUnilevelTotal" step="0.1" min="0" max="100" placeholder="Ej. 45" required>
+            <label for="auditUnilevelTotal">% Total Residual Niveles / Binario (sobre BV)</label>
+            <input type="number" id="auditUnilevelTotal" step="0.1" min="0" max="100" value="30" required>
           </div>
           <div class="form-group">
-            <label for="auditLeadershipPools">% Bonos de Liderazgo / Pools / Auto (sobre BV)</label>
-            <input type="number" id="auditLeadershipPools" step="0.1" min="0" max="100" placeholder="Ej. 10" required>
+            <label for="auditMatching">% Matching Bonus / Igualación (sobre BV)</label>
+            <input type="number" id="auditMatching" step="0.1" min="0" max="100" value="5" required>
           </div>
           <div class="form-group">
-            <label for="auditGlobalCap">CAP de Seguridad Global (% Máximo Payout sobre BV)</label>
-            <input type="number" id="auditGlobalCap" step="0.1" min="0" max="100" placeholder="Ej. 55 (0 si no tiene CAP)" required>
+            <label for="auditLeadershipPools">% Fondos de Liderazgo / Pools / Auto (sobre BV)</label>
+            <input type="number" id="auditLeadershipPools" step="0.1" min="0" max="100" value="5" required>
           </div>
           <div class="form-group">
-            <label for="auditCompression">Tipo de Compresión Configurada</label>
+            <label for="auditGlobalCap">Global Payout Cap (% Máximo Payout sobre BV)</label>
+            <input type="number" id="auditGlobalCap" step="0.1" min="0" max="100" value="55" required>
+          </div>
+          <div class="form-group">
+            <label for="auditVmeRule">Regla VME (Máx % Volumen de 1 Pierna para Rango)</label>
+            <input type="number" id="auditVmeRule" min="20" max="100" value="50" required>
+          </div>
+          <div class="form-group">
+            <label for="auditCompression">Compresión de Red</label>
             <select id="auditCompression" required>
-              <option value="none">Sin Compresión (La empresa absorbe roturas)</option>
-              <option value="dynamic">Compresión Dinámica (Salta inactivos en niveles)</option>
-              <option value="rollup">Compresión por Rango / Roll-Up</option>
-              <option value="hybrid">Compresión Dinámica + Roll-Up</option>
+              <option value="dynamic">Compresión Dinámica + Roll-Up</option>
+              <option value="partial">Solo Compresión Parcial</option>
+              <option value="none">Sin Compresión (Rotura a favor empresa)</option>
             </select>
           </div>
           <div class="form-group">
-            <label for="auditAutoship">Recompra Mensual Obligatoria (USD)</label>
-            <input type="number" id="auditAutoship" step="0.01" min="0" placeholder="Ej. 75" required>
+            <label for="auditAutoship">Recompra Mensual Mínima Exigida (USD)</label>
+            <input type="number" id="auditAutoship" step="0.01" min="0" value="60" required>
           </div>
         </div>
 
-        <button type="submit" class="btn-primary">Ejecutar Auditoría Financiera & WFDSA</button>
+        <button type="submit" class="btn-primary">Auditar Plan & Ejecutar Stress Test</button>
       </form>
     </section>
     <section id="sectionCreate" class="card-panel hidden">
       <div class="panel-header">
-        <h2>Ingeniería de Plan desde Cero</h2>
-        <p>Define la economía base de tu producto y diseñaremos una arquitectura justa, legal y blindada.</p>
+        <h2>Ingeniería Corporativa de Plan desde Cero</h2>
+        <p>Configura tus líneas de producto, carga fiscal y blindaje; diseñaremos los 7 rangos, porcentajes exactos y candados.</p>
       </div>
 
       <form id="createForm" onsubmit="runGenerator(event)">
-        <h3 class="section-divider">1. Datos Base del Negocio y Producto</h3>
+        <h3 class="section-divider">1. Parámetros Corporativos & Fiscalidad LATAM</h3>
         <div class="form-grid">
           <div class="form-group">
             <label for="genCompany">Nombre de la Empresa / Marca</label>
-            <input type="text" id="genCompany" placeholder="Ej. NovaSalud Latam" required>
+            <input type="text" id="genCompany" placeholder="Ej. NovaSalud Corporativo" required>
           </div>
           <div class="form-group">
-            <label for="genCategory">Rubro Principal</label>
-            <select id="genCategory" required>
-              <option value="wellness">Salud, Nutrición y Bienestar</option>
-              <option value="cosmetics">Cosmética y Cuidado Personal</option>
-              <option value="tech">Servicios Digitales / SaaS / Educación</option>
-              <option value="home">Hogar y Consumo Masivo</option>
-            </select>
+            <label for="genTaxPct">Impuestos + Pasarela de Pago (% sobre venta)</label>
+            <input type="number" id="genTaxPct" step="0.1" min="0" max="45" value="16" required>
           </div>
           <div class="form-group">
-            <label for="genCogs">Costo Total de Producción + Envío (USD)</label>
-            <input type="number" id="genCogs" step="0.01" min="0.5" placeholder="Ej. 18" required>
+            <label for="genTargetMargin">Utilidad Neta Mínima para la Empresa (%)</label>
+            <input type="number" id="genTargetMargin" min="15" max="55" value="22" required>
           </div>
           <div class="form-group">
-            <label for="genPublicPrice">Precio Venta al Público Objetivo (USD)</label>
-            <input type="number" id="genPublicPrice" step="0.01" min="5" placeholder="Ej. 90" required>
-          </div>
-          <div class="form-group">
-            <label for="genTargetMargin">Margen Neto Mínimo Deseado para la Empresa (%)</label>
-            <input type="number" id="genTargetMargin" min="15" max="60" value="25" required>
-          </div>
-          <div class="form-group">
-            <label for="genModelType">Arquitectura de Red Preferida</label>
+            <label for="genModelType">Arquitectura Base de Red</label>
             <select id="genModelType" required>
-              <option value="unilevel_hybrid">Unilevel Moderno + Bono Inicio Rápido (Recomendado WFDSA)</option>
+              <option value="unilevel_hybrid">Unilevel Híbrido + Matching Generacional (Estándar Oro WFDSA)</option>
               <option value="binary_hybrid">Binario Híbrido con Cap Semanal + Unilevel</option>
-              <option value="matrix_forced">Matriz Forzada con Compresión</option>
+              <option value="matrix_forced">Matriz Forzada 3x7 con Compresión Dinámica</option>
             </select>
           </div>
         </div>
 
-        <h3 class="section-divider">2. Blindaje Financiero (Caps y Compresión)</h3>
+        <h3 class="section-divider">2. Catálogo Multi-Producto & Kits a Modelar (Mix = 100%)</h3>
+        <div class="table-responsive">
+          <table class="input-table" id="genProductTable">
+            <thead>
+              <tr>
+                <th>Línea / Kit</th>
+                <th>Tipo</th>
+                <th>P. Público ($)</th>
+                <th>Costo Real ($)</th>
+                <th>% Mix Venta</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="genProductBody"></tbody>
+          </table>
+        </div>
+        <button type="button" class="btn-secondary" onclick="addGenProductRow()">+ Agregar Línea de Producto o Kit</button>
+        <h3 class="section-divider">3. Candados de Seguridad, Compresión & Regla de Pierna (VME)</h3>
         <div class="form-grid">
           <div class="form-group">
-            <label for="genCapStrategy">Nivel de Blindaje (Global Payout Cap)</label>
+            <label for="genCapStrategy">Global Payout Cap (% Máximo sobre BV)</label>
             <select id="genCapStrategy" required>
-              <option value="conservative">Conservador (Cap 50% del BV - Máxima reserva)</option>
-              <option value="balanced" selected>Equilibrado (Cap 55% del BV - Estándar industria)</option>
-              <option value="aggressive">Expansión Rápida (Cap 60% del BV - Alto incentivo)</option>
+              <option value="50">50% BV (Blindaje Conservador - Máxima Caja)</option>
+              <option value="55" selected>55% BV (Equilibrado - Estándar Exigo)</option>
+              <option value="58">58% BV (Competitivo - Alto Impulso Líderes)</option>
             </select>
           </div>
           <div class="form-group">
-            <label for="genCompressionType">Regla de Compresión de Red</label>
-            <select id="genCompressionType" required>
-              <option value="dynamic_monthly" selected>Compresión Dinámica Mensual (Optimiza pago al líder activo)</option>
-              <option value="dynamic_weekly">Compresión Dinámica Semanal + Roll-Up de Rangos</option>
-              <option value="flush_carry">Corte (Flush) / Arrastre (Carry-Over) 60 días</option>
+            <label for="genVmeRule">Regla VME (Máx % Volumen de 1 Pierna para Rango)</label>
+            <select id="genVmeRule" required>
+              <option value="40">40% Máximo por Pierna (Estructura Muy Sólida)</option>
+              <option value="50" selected>50% Máximo por Pierna (Estándar Corporativo)</option>
+              <option value="60">60% Máximo por Pierna (Flexibilidad Inicial)</option>
             </select>
+          </div>
+          <div class="form-group">
+            <label for="genCompressionType">Motor de Compresión de Red</label>
+            <select id="genCompressionType" required>
+              <option value="dynamic_rollup" selected>Compresión Dinámica Mensual + Roll-Up de Rangos</option>
+              <option value="dynamic_weekly">Compresión Dinámica Semanal (Liquidación Rápida)</option>
+              <option value="carry_over">Arrastre (Carry-Over) 60 días con Actividad</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="genRetailDiscount">Descuento Distribuidor vs Precio Público (%)</label>
+            <input type="number" id="genRetailDiscount" min="20" max="40" value="25" required>
           </div>
         </div>
 
-        <button type="submit" class="btn-primary">Generar Plan de Compensación Completo</button>
+        <button type="submit" class="btn-primary">Diseñar Plan Corporativo Completo (7 Rangos + Candados)</button>
       </form>
     </section>
 
     <section id="resultSection" class="card-panel hidden">
       <div class="result-toolbar">
-        <h2>Dictamen Técnico y Estructura Generada</h2>
-        <button type="button" class="btn-export" onclick="exportToPDF()">📥 Exportar Informe Ejecutivo (PDF)</button>
+        <h2>Dictamen Ejecutivo & Arquitectura Corporativa</h2>
+        <button type="button" class="btn-export" onclick="exportToPDF()">📥 Descargar Informe Ejecutivo (PDF)</button>
       </div>
       <div id="reportContent" class="report-body"></div>
     </section>
@@ -202,6 +233,12 @@
       <p>Copyright 2027. By TechRep SRL. All rights reserved.</p>
     </div>
   </footer>
+
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
 
   <script src="engine.js"></script>
   <script src="app.js"></script>
