@@ -1,4 +1,4 @@
-// Configuración de worker para PDF.js
+// Configuración exacta de worker para PDF.js
 if (window.pdfjsLib) {
   pdfjsLib.GlobalWorkerOptions.workerSrc =
     "https://cloudflare.com";
@@ -26,50 +26,64 @@ function switchMode(mode) {
   }
 }
 
-// Manejo de subida de PDF o Imagen
+// Manejo de subida de PDF, Imagen o Texto
 document.getElementById("fileInput").addEventListener("change", async function (e) {
   const file = e.target.files[0];
   if (!file) return;
 
   const statusEl = document.getElementById("fileStatus");
   const textArea = document.getElementById("extractedText");
-  statusEl.textContent = `Procesando "${file.name}"...`;
+  statusEl.textContent = `⏳ Procesando "${file.name}"...`;
 
   try {
     let text = "";
-    if (file.type === "application/pdf") {
+    const fileNameLower = file.name.toLowerCase();
+
+    if (file.type === "application/pdf" || fileNameLower.endsWith(".pdf")) {
       const arrayBuffer = await file.arrayBuffer();
-      const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
+      const pdf = await loadingTask.promise;
       for (let i = 1; i <= pdf.numPages; i++) {
         const page = await pdf.getPage(i);
         const content = await page.getTextContent();
         text += content.items.map((item) => item.str).join(" ") + "\n";
       }
-    } else if (file.type.startsWith("image/")) {
-      statusEl.textContent = `Escaneando imagen con OCR "${file.name}"...`;
+    } else if (file.type.startsWith("image/") || /\.(jpg|jpeg|png|webp)$/i.test(fileNameLower)) {
+      statusEl.textContent = `🔍 Escaneando imagen con OCR "${file.name}" (puede tardar unos segundos)...`;
       const result = await Tesseract.recognize(file, "spa");
       text = result.data.text;
+    } else {
+      text = await file.text();
     }
 
-    textArea.value = text.trim() || "No se detectó texto legible. Puedes escribir los datos manualmente.";
-    statusEl.textContent = `✅ Archivo leído: ${file.name}`;
-    autoParseDocument(text);
+    const cleanText = text.trim();
+    if (!cleanText) {
+      textArea.value = "";
+      statusEl.textContent = `⚠️ El PDF parece ser una imagen escaneada sin texto seleccionable. Súbelo como captura de pantalla (JPG/PNG) o pega el texto aquí.`;
+      return;
+    }
+
+    textArea.value = cleanText;
+    statusEl.textContent = `✅ Archivo leído correctamente: ${file.name}`;
+    autoParseDocument(cleanText);
   } catch (err) {
-    statusEl.textContent = `⚠️ Error al leer archivo. Ingresa los datos manualmente.`;
+    console.error("Error leyendo archivo:", err);
+    statusEl.textContent = `⚠️ No se pudo procesar (${err.message || "formato protegido"}). Pega el texto abajo.`;
   }
 });
 
-// Detección inteligente básica de porcentajes en el texto subido
+// Detección inteligente de porcentajes en el texto subido
 function autoParseDocument(text) {
-  const capMatch = text.match(/cap[^\d]{0,15}(\d{2})\s*%/i);
+  const capMatch = text.match(/cap[^\d]{0,15}(\d{1,2})\s*%/i);
   if (capMatch && !document.getElementById("auditGlobalCap").value) {
     document.getElementById("auditGlobalCap").value = capMatch[1];
   }
-  const fastMatch = text.match(/(inicio\s*r[aá]pido|fast\s*start)[^\d]{0,15}(\d{2})\s*%/i);
+  const fastMatch = text.match(/(inicio\s*r[aá]pido|fast\s*start|patrocinio)[^\d]{0,15}(\d{1,2})\s*%/i);
   if (fastMatch && !document.getElementById("auditFastStart").value) {
     document.getElementById("auditFastStart").value = fastMatch[2];
   }
 }
+
 
 function runAudit(event) {
   event.preventDefault();
